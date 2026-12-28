@@ -1,0 +1,8 @@
+body{background:radial-gradient(70% 35% at 80% 0,#e3132c44,transparent),linear-gradient(180deg,#0c0e14,#171a24 60%,#0c0e14) fixed}
+header{background:linear-gradient(#08090d,#161922);border-bottom:3px solid #e3132c}
+nav{background:#141721f5;border-top-color:#e3132c}
+.stage .opts button.on,.pay button.on{background:linear-gradient(135deg,#ff3b4f,#8c0717)}
+.pay button{margin:4px;background:linear-gradient(135deg,#2b3142,#1a1e2b)}
+.pay #paygo{width:100%;background:linear-gradient(135deg,#2fbf71,#0d6b3c)}
+.demo{color:#ffd56b;font-weight:600}
+.legal{position:relative;z-index:2;text-align:center;font-size:12px;opacity:.7;padding:0 16px}
