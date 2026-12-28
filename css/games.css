@@ -1,0 +1,59 @@
+/* убираем сосульки, сугробы, гирлянду и снег */
+#icicles,#drifts,#garland,#snow{display:none}
+header{padding-top:12px}
+body{padding-bottom:110px}
+
+/* плитки как на ПК — на всех экранах */
+main .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px}
+main .grid>.card{display:flex;flex-direction:column;align-items:center;height:100%;padding:14px 8px;border-radius:18px;
+ border:1px solid #ff3b4f55;background:radial-gradient(circle at 50% 32%,var(--a),transparent 62%),linear-gradient(170deg,#241016ee,#0a0a0dee)}
+main .grid>.card>svg{flex:none;width:100%;height:120px}
+main .grid>.card>.coin,main .grid>.card>button{margin-top:auto}
+
+nav{max-width:640px}
+nav button,nav button.on{min-width:0;padding:6px 0;font-size:10px}
+
+.panel{padding:14px;margin-top:14px;border-radius:18px;border:1px solid #ff3b4f55;background:linear-gradient(170deg,#241016ee,#0a0a0dee)}
+.center{text-align:center}
+.form{display:grid;gap:10px}
+.form label{display:grid;gap:4px;font-size:13px}
+select{width:100%;padding:11px;border-radius:12px;border:1px solid #ffffff2a;background:#140a0e;color:#fff;font:600 15px Rubik,sans-serif}
+.round{text-align:center;margin:18px 0 8px;font-weight:800}
+.players{display:grid;gap:10px}
+.player{min-width:0;padding:10px;border-radius:16px;border:2px solid #ffffff22;background:#0d0a0ccc;transition:.4s}
+.player .row{display:flex;justify-content:space-between}
+.player.winner{border-color:#ffd56b;box-shadow:0 0 28px #ffd56b88}
+.player.loser{opacity:.45}
+.got{display:flex;gap:6px}
+.got i{width:56px;border-radius:8px;border-bottom:3px solid var(--a);background:#ffffff0d;animation:pop .4s}
+.got svg{width:100%;height:40px}
+
+.split{display:grid;gap:4px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;max-height:340px;overflow-y:auto;padding:4px}
+button.pick{display:flex;flex-direction:column;align-items:center;padding:6px;font-size:11px;box-shadow:none;border:2px solid transparent;background:linear-gradient(170deg,#17101a,var(--a))}
+button.pick.on{border-color:#fff}
+.pick svg{width:100%;height:52px}
+#goal{min-height:110px;display:grid;place-items:center;margin:10px 0}
+#goal .pick{width:130px}
+.wheel{position:relative;width:220px;height:220px;margin:auto;border-radius:50%;background:conic-gradient(#ff3b4f var(--p,0%),#2a2228 0)}
+.wheel .hub{position:absolute;inset:22px;border-radius:50%;background:#0d0a0c;display:grid;place-items:center;font:28px 'Rubik Mono One',sans-serif}
+.needle{position:absolute;inset:-8px;z-index:1;transition:transform 4s cubic-bezier(.12,.7,.1,1)}
+.needle::after{content:"";position:absolute;left:calc(50% - 9px);top:0;border:9px solid transparent;border-top:22px solid #fff}
+.opts button.on{background:linear-gradient(135deg,#ff3b4f,#8c0717)}
+.opts{grid-template-columns:repeat(4,1fr)}
+.stage .opts{grid-template-columns:repeat(6,1fr)}
+.forge{position:relative;height:250px}
+.forge i{position:absolute;left:calc(50% - 30px);top:calc(50% - 25px);width:60px;height:50px;border-radius:10px;border:2px solid var(--a);background:#140a0e;transform:rotate(var(--d)) translateY(-95px) rotate(calc(-1*var(--d)))}
+.forge svg{width:100%;height:100%}
+.forge.run i{animation:forge 2.4s ease-in forwards}
+@keyframes forge{to{transform:rotate(calc(var(--d) + 720deg)) translateY(0) scale(.2);opacity:0}}
+
+@media(min-width:760px){
+ main{max-width:1200px}
+ main .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+ main .grid>.card>svg{height:170px}
+ .form{grid-template-columns:2fr 1fr 1fr auto;align-items:end}
+ .players{grid-template-columns:1fr 1fr}
+ .split{grid-template-columns:380px minmax(0,1fr);gap:16px;align-items:start}
+ .picks{max-height:520px}
+}
