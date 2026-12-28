@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ЛедоКейс — новогодние кейсы</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/winter.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+<header>
+  <a id="logo" data-go="home"></a>
+  <nav><button data-go="home">Главная</button><button data-go="cases">Кейсы</button><button data-go="inventory">Инвентарь</button></nav>
+  <div class="wallet"><span id="balance"></span><button id="bonus">+1000</button></div>
+  <div id="icicles"></div>
+</header>
+<main id="view"></main>
+<div id="modal" hidden></div>
+<div id="drifts"></div>
+<script src="js/modules/data.js"></script>
+<script src="js/modules/art.js"></script>
+<script src="js/modules/store.js"></script>
+<script src="js/modules/snow.js"></script>
+<script src="js/modules/roulette.js"></script>
+<script src="js/handlers/cases.js"></script>
+<script src="js/handlers/inventory.js"></script>
+<script src="js/handlers/navigation.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
