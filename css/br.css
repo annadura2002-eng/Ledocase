@@ -43,3 +43,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  .stage>svg{display:block;margin:0 auto}
  h2,.tabs{justify-content:center;text-align:center}
 }
+
+/* ПК: одинаковые плитки кейсов */
+@media(min-width:760px){
+ main .grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:18px}
+ main .grid:has(.rar){grid-template-columns:repeat(5,minmax(0,1fr))}
+ main .grid>.card{display:flex;flex-direction:column;align-items:center;height:100%;padding:16px 12px;border-radius:18px;
+  border:1px solid #ff3b4f55;background:radial-gradient(circle at 50% 32%,var(--a),transparent 62%),linear-gradient(170deg,#241016ee,#0a0a0dee)}
+ main .grid>.card>svg{flex:none;width:100%;height:160px}
+ main .grid>.card:not(.rar)>svg{height:175px}
+ main .grid>.card>b{display:flex;align-items:center;justify-content:center;min-height:40px;font-size:15px;line-height:1.3}
+ main .grid>.card>.coin,main .grid>.card>button{margin-top:auto}
+ main .grid>.card.seen:hover{transform:translateY(-6px);border-color:#ff3b4f;box-shadow:0 14px 30px #e3132c55}
+ main h2{margin:44px 0 18px;font-size:22px}
+ .tabs{margin-bottom:8px}
+}
