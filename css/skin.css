@@ -1,0 +1,27 @@
+body{background:radial-gradient(80% 40% at 50% 0,#2d63a8,transparent),linear-gradient(180deg,#14244c,#1b1f3d 60%,#241b3a) fixed;padding-bottom:110px}
+header{flex-wrap:nowrap;padding:24px 14px 10px;background:linear-gradient(#10193a,#1d2b56)}
+header::after{display:none}
+#logo svg{width:136px;height:auto}
+#garland{position:absolute;top:0;left:0;right:0;height:28px;overflow:hidden;white-space:nowrap}
+#garland svg{width:42px;height:28px;animation:glow 1.6s ease-in-out infinite alternate;filter:drop-shadow(0 0 7px var(--c))}
+#garland svg:nth-child(even){animation-delay:-1.6s}
+@keyframes glow{to{opacity:.55}}
+#drifts{z-index:1;height:80px}
+nav{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:8;display:flex;max-width:520px;margin:auto;padding:6px;border-radius:22px;background:linear-gradient(#2c3766f5,#191f40f5);border-top:3px solid #dff3ff;box-shadow:0 8px 30px #0009}
+nav button,nav button.on{flex:1;background:none;box-shadow:none;color:#9aa6d0;font-size:12px;padding:6px}
+nav button svg{display:block;width:26px;height:26px;margin:0 auto 3px;fill:currentColor}
+nav button.on{color:#fff;background:linear-gradient(135deg,#ff6b6b,#b81d6b)}
+.banner{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 12px 34px #0008;text-align:center}
+.banner>svg,.banner>img{display:block;width:100%;height:250px;object-fit:cover}
+.banner div{position:absolute;inset:auto 0 0;padding:30px 12px 16px;background:linear-gradient(transparent,#0b0f2aee)}
+.banner h1{font-size:24px;margin-bottom:12px;text-shadow:0 3px 0 #b81d6b}
+.ribbon{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px}
+.ribbon div{flex:none;width:112px;padding:6px;border-radius:10px;font-size:10px;background:linear-gradient(160deg,#1d2850,var(--a));border-left:3px solid var(--a)}
+.ribbon svg{width:100%;height:52px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.card::before{display:none}
+.card:not(.rar){border:0;background:radial-gradient(circle at 50% 38%,var(--a),transparent 62%);padding:4px}
+.card:not(.rar) svg{height:150px;filter:drop-shadow(0 12px 10px #0009)}
+.card:not(.rar) .coin{padding:6px 18px;border:2px solid #e8b04a;border-radius:8px;background:#0005}
+.card .coin svg{width:18px;height:18px;filter:none}
+.stage.open>svg{animation:pop .7s}
