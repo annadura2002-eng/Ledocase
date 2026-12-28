@@ -57,3 +57,47 @@ button.pick.on{border-color:#fff}
  .split{grid-template-columns:380px minmax(0,1fr);gap:16px;align-items:start}
  .picks{max-height:520px}
 }
+
+/* белые полосы при прокрутке */
+html{background:#0c0709;color-scheme:dark}
+body{background:none}
+body::after{content:"";position:fixed;inset:-80px 0;z-index:-2;background:radial-gradient(70% 35% at 80% 0,#e3132c44,transparent),linear-gradient(#08080a,#1d0a0f 55%,#08080a)}
+body::before{mix-blend-mode:normal;opacity:.18}
+/* без голубой подсветки и выделения */
+*{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
+.card:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:0}
+.brand{font:800 24px Rubik,sans-serif;color:#fff}.brand em{font-style:normal;color:#ff3b4f}
+.coin img{width:18px;height:18px}
+input[type=number],#card input{width:100%;margin:6px 0;padding:12px;border-radius:12px;border:1px solid #ffffff2a;background:#140a0e;color:#fff;font:600 16px Rubik,sans-serif}
+.fast{display:flex;width:max-content;margin:12px auto;padding:10px 18px;gap:8px;border-radius:99px;border:2px solid #ffffff2a;background:#140a0e;font-weight:600;cursor:pointer}
+.fast input{position:absolute;opacity:0;width:1px;height:1px}
+.fast:has(:checked){border-color:#ffb52e;background:linear-gradient(135deg,#ff8a1f,#b3121f);box-shadow:0 0 18px #ff8a1f88}
+.fast:has(:focus-visible){outline:3px solid #ffe28a}
+.form{grid-template-columns:1fr!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips i{width:52px}.chips svg{width:100%;height:44px}
+.win.sheet{width:min(720px,94vw);max-height:88dvh;overflow-y:auto}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:12px 0}
+.shop>div{padding:8px;border-radius:14px;border:2px solid #ffffff1f;background:#140a0e;font-size:12px}
+.shop>.on,.shop button.on{border-color:#ff3b4f;box-shadow:0 0 14px #e3132c88}
+.shop svg{width:100%;height:70px}.shop b{display:block}
+.shop p{display:flex;justify-content:space-between;align-items:center;margin-top:6px}.shop p button{padding:4px 12px}
+.bots button{display:grid;justify-items:center;gap:6px;background:#140a0e;border:2px solid #ffffff1f}
+.bots em{width:44px;height:44px;line-height:44px;border-radius:50%;font-style:normal;background:hsl(var(--h) 60% 40%)}
+.count{text-align:center;margin:16px 0;font-weight:800;min-height:60px}
+.count b{display:block;font:48px 'Rubik Mono One',sans-serif;color:#ffd56b;animation:pop .6s}
+.reels.multi .item.green{background:#138a3d;box-shadow:0 0 22px #2cff7a;border-color:#2cff7a}
+.end{height:110px;display:grid;place-content:center;justify-items:center}
+.crown{font-size:48px;font-style:normal;animation:float 1.6s ease-in-out infinite;filter:drop-shadow(0 0 12px #ffd56b)}
+.reveal{text-align:center}
+.box{position:relative;max-width:300px;height:250px;margin:20px auto}
+.prize{height:100%;display:grid;place-content:center;justify-items:center;border-radius:20px;border:2px solid var(--a,#555);box-shadow:0 0 40px var(--a,#0000);animation:pop .7s .8s backwards}
+.prize svg{width:200px;height:140px}
+.plank{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(#8a5a2b 0 46px,#4a2c12 46px 50px);animation:crackl 1.3s forwards}
+.l{left:0;clip-path:polygon(0 0,100% 0,82% 30%,100% 55%,80% 100%,0 100%)}
+.r{right:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,12% 55%,0 30%);animation-name:crackr}
+@keyframes crackl{15%,45%{transform:rotate(-2deg)}30%{transform:rotate(2deg)}to{transform:translate(-130%,60%) rotate(-50deg);opacity:0}}
+@keyframes crackr{15%,45%{transform:rotate(2deg)}30%{transform:rotate(-2deg)}to{transform:translate(130%,60%) rotate(50deg);opacity:0}}
+#banks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}#banks button{padding:12px 2px;font-size:12px}
+.doc{font-size:18px}
+footer{display:grid;gap:4px;margin-top:32px}footer button{background:none;box-shadow:none;font-weight:400;opacity:.7;font-size:13px}
