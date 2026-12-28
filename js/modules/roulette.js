@@ -5,7 +5,7 @@ App.spin = (reel, box, winner, fast, done) => {
   const strip = reel.firstChild;
   const width = strip.children[0].offsetWidth, step = width + 8, mid = reel.clientWidth / 2;
   const end = mid - (WIN * step + width / 2) + (Math.random() - .5) * width * .7;
-  const start = performance.now(), time = (fast ? 1500 : 6500) + Math.random() * 300;
+  const start = performance.now(), time = (fast > 1 ? fast : fast ? 1500 : 6500) + Math.random() * 300;
   let last;
   const frame = now => {
     if (!reel.isConnected) return done();
