@@ -1,0 +1,63 @@
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:Rubik,sans-serif;color:#eef7ff;min-height:100vh;padding-bottom:170px;overflow-x:hidden;
+ background:radial-gradient(90% 60% at 15% 0,#1d8fa855,transparent),radial-gradient(70% 50% at 90% 15%,#8b3fd066,transparent),linear-gradient(180deg,#071233,#14285c 55%,#31528f) fixed}
+h1,h2{font-family:'Rubik Mono One',sans-serif;line-height:1.25}
+h2{font-size:18px;margin:34px 0 14px}
+button{font:600 15px Rubik,sans-serif;color:#fff;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;
+ background:linear-gradient(135deg,#ff5a6e,#b3125a);box-shadow:inset 0 1px #fff6,0 6px 18px #b3125a66;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.15)}
+button:disabled{filter:grayscale(.8);cursor:not-allowed}
+button:focus-visible,.card:focus-visible{outline:3px solid #ffe28a}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px;
+ background:linear-gradient(180deg,#0b1a45f5,#17306be8)}
+#logo{display:flex;cursor:pointer}
+nav{display:flex;gap:6px}
+nav button{background:linear-gradient(135deg,#2a4a92,#1b2c66);box-shadow:inset 0 1px #fff3}
+nav button.on{background:linear-gradient(135deg,#35d0e0,#5b5fe8)}
+.wallet{display:flex;gap:10px;align-items:center}
+.coin{display:inline-flex;gap:6px;align-items:center;font-weight:800;color:#ffe28a}
+.coin svg{width:18px;height:18px}
+main{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:30px 16px}
+.hero{text-align:center;padding:26px 0}
+.hero svg{width:min(260px,70vw);animation:float 4s ease-in-out infinite}
+.hero h1{font-size:clamp(24px,6vw,46px);background:linear-gradient(100deg,#fff,#8ff0ff,#d7a6ff,#fff);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.hero p{margin:14px auto 20px;max-width:440px;line-height:1.5}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 14px;margin-top:16px}
+.card{position:relative;text-align:center;padding:18px 10px 12px;border-radius:20px;cursor:pointer;border:1px solid #bfe8ff55;
+ background:radial-gradient(circle at 50% 30%,var(--a),transparent 65%),linear-gradient(160deg,#27407e,#101b46);
+ opacity:0;transform:translateY(30px) scale(.94);transition:.45s}
+.card.seen{opacity:1;transform:none}
+.card.seen:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 34px var(--a)}
+.card svg{width:100%;height:105px}
+.card b{display:block;margin:6px 0;font-size:14px}
+.rar{background:linear-gradient(170deg,#1b2a5c 35%,var(--a));border-bottom:4px solid var(--a)}
+.rar small{display:block;opacity:.8;margin-bottom:6px}
+.stage{text-align:center}
+.stage>svg{width:240px;height:210px;overflow:visible}
+.stage svg .lid{transform-origin:30px 80px;transition:transform .7s cubic-bezier(.3,1.8,.5,1)}
+.stage.shake>svg{animation:shake .12s linear infinite}
+.stage.open svg .lid{transform:translateY(-55px) rotate(-24deg)}
+.stage.open>svg{filter:drop-shadow(0 -12px 40px #ffe28a)}
+.stage>button{display:block;margin:10px auto;font-size:18px;padding:14px 34px}
+.reel{position:relative;overflow:hidden;margin:16px 0;padding:12px 0;border-radius:18px;background:linear-gradient(90deg,#050b24,#1b2f6b,#050b24);box-shadow:0 0 30px #35d0e055}
+.strip{display:flex;width:max-content}
+.item{width:120px;flex:none;margin-right:8px;padding:8px;border-radius:12px;background:linear-gradient(180deg,#17244f,var(--a));border-bottom:4px solid var(--a);font-size:11px}
+.item svg{width:100%;height:60px}
+.item.hit{transform:scale(1.08);filter:brightness(1.35)}
+.pin{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;border-radius:4px;background:linear-gradient(#fff6b0,#ff8a3d);box-shadow:0 0 16px #ffd36b}
+#modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:#040a22e6}
+.rays{position:absolute;width:900px;height:900px;border-radius:50%;background:repeating-conic-gradient(var(--a) 0 8deg,transparent 8deg 22deg);-webkit-mask:radial-gradient(#000,transparent 65%);mask:radial-gradient(#000,transparent 65%);animation:spin 14s linear infinite}
+.win{position:relative;text-align:center;padding:24px;width:min(330px,90vw);border-radius:24px;background:linear-gradient(160deg,#2b4584,#0e1842);border:2px solid var(--a);box-shadow:0 0 60px var(--a);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.win>svg{width:100%;height:160px;animation:float 3s ease-in-out infinite}
+.win p{margin:8px 0 16px}
+.win button{margin:4px}
+.spark{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(#fff,var(--a));animation:burst 1.3s ease-out forwards}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes shine{to{background-position:250%}}
+@keyframes shake{25%{transform:rotate(3deg)}75%{transform:rotate(-3deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
