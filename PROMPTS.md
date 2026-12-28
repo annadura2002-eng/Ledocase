@@ -1,197 +1,199 @@
 # Промты для Nano Banana
 
+В настройках выберите формат 1:1. Зелёный фон нужен, чтобы его потом чисто вырезать.
+
 ## Кейсы (папка assets/cases)
 
 ### frost0.png: Вокзал
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: old railway station, worn suitcases, station clock, dim lamps, grey-blue steel. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a giant vintage travel suitcase with leather straps, slightly open with golden light inside, a station clock and a lantern beside it, short rails underneath. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### frost1.png: Первая зарплата
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: brown paper envelope with blank banknotes, coins, a cheap new phone, grey-blue steel. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a huge thick brown paper pay envelope, open, stuffed with blank banknotes, coins spilling out, a cheap new phone leaning on it. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### frost2.png: Двор
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: apartment courtyard bench, football, playground bars, evening window lights. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a big leather football bursting open at the seam with warm light inside, resting by a courtyard bench and yellow playground bars. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### frost3.png: Гаражи
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: rusty metal garage doors, wrenches, tyres, a work lamp. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a small rusty metal garage with its roller door half raised and golden light inside, tyres and wrenches around. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### fest0.png: Район
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: night residential district, red neon glow, sneakers, sports cap. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a giant sports duffel bag, unzipped with red light inside, sneakers and a sports cap beside it. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### fest1.png: Ночной рынок
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: night market stalls, hanging bulbs, crates of goods, red awning. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a small night market stall with a red striped awning, hanging bulbs and crates full of goods. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### fest2.png: Стритрейсер
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: sports car wheel, drifting tyre smoke, nitro bottle, red neon. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a huge glowing nitro cylinder standing inside a sports car wheel, drifting tyre smoke, red neon. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### fest3.png: Новогодний двор
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: snowy courtyard, fir tree, garland lights, tangerines. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a giant wrapped New Year gift with a red bow, lid lifting with light inside, fir branches, tangerines, snow. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### north0.png: Таксопарк
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: row of yellow taxis, checker pattern, car keys, blue light. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: an oversized set of car keys with a big checker pattern keychain, three small yellow taxis around it. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### north1.png: Автосалон
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: glossy new car in a showroom, car keys, blue spotlights. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a glossy new car under a satin cover half pulled off, on a round showroom podium with blue spotlights. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### north2.png: Бизнесмен
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: leather briefcase, fountain pen, wristwatch, city skyscrapers, deep blue. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: an open premium leather briefcase with blue light inside, a fountain pen and a wristwatch. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### north3.png: Депутат
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: leather armchair, red folder, microphones, marble columns, deep blue. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a high back leather office armchair holding a red folder, two microphones in front, marble columns behind. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### city0.png: Арзамас
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: old Russian town, white cathedral with domes, a goose figurine, teal light. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a round miniature floating island with a white domed cathedral, old houses and a goose statue. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### city1.png: Южный
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: sunny southern district, palm leaves, apartment blocks, teal light. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a round miniature floating island with modern apartment blocks, palm trees and a warm sun glow. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### city2.png: Батырево
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: village fields, wooden house with carved windows, wheat, teal dusk. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a carved wooden village house with glowing windows, wheat sheaves and a wooden fence. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### city3.png: Лыткарино
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: riverside town, pine trees, optical glass lens, teal light. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a giant optical glass lens on a metal stand, reflecting a riverside with pine trees. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### job0.png: Дальнобойщик
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: heavy semi truck, night highway, steering wheel, thermos, orange light. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a heavy semi truck trailer with rear doors open and golden light inside, a short piece of night highway. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### job1.png: Таксист
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: taxi roof sign, dashboard meter, steering wheel, orange city lights. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a giant glowing yellow taxi roof sign on a steering wheel, a taxi meter beside it. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### job2.png: Автомеханик
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: engine block, wrenches, spark plugs, oil can, orange sparks. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a big chrome car engine block with orange glow and sparks, wrenches and an oil can. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### job3.png: Шахтёр
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: mining helmet with lamp, pickaxe, coal and glowing ore. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a mine cart overflowing with coal and glowing gems, a helmet with a lamp and a pickaxe. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### gov0.png: ГИБДД
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: striped traffic police baton, patrol car light bar, road cone, blue light. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a patrol car light bar flashing blue on a stack of road cones, a striped traffic baton in front. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### gov1.png: ФСБ
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: sealed secret folder, black sunglasses, earpiece, cold blue light. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a thick sealed secret folder with a red wax seal and a combination lock, black sunglasses and an earpiece. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### gov2.png: Армия
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: military helmet, blank dog tags, ammo crate, camouflage net. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a military backpack and helmet with blank dog tags, camouflage net. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### gov3.png: Больница
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: medical bag, stethoscope, heartbeat monitor glow, white and blue. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: an open white medical bag with soft light inside, a stethoscope and a glowing heartbeat line. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### gang0.png: Арзамасская ОПГ
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: black leather jacket, brass chain, playing cards, goose silhouette, purple neon. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a black leather jacket on a stand with a brass chain, playing cards flying, a goose emblem statue, purple neon. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### gang1.png: Батыревская ОПГ
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: dark village barn, baseball bat, track jacket, purple fog. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a metal barrel with a baseball bat and a track jacket thrown over it, purple fog. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### gang2.png: Лыткаринская ОПГ
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: black sedan with headlights at a night riverside, purple smoke. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a black sedan with glowing headlights on a night riverside pier, purple smoke. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### gang3.png: Смотрящий
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: prayer beads, black flat cap, poker chips, smoky room, purple light. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a round poker table with chips, prayer beads and a black flat cap, purple lamp light. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### royal0.png: Рублёвка
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: luxury mansion with iron gates, supercar, golden light. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a miniature luxury mansion behind open golden gates, a supercar in front. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### royal1.png: Авторитет
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: massive gold ring, thick gold chain, cigar box, leather chair, gold light. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a massive gold signet ring with a dark gemstone, a thick gold chain coiled around it. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### royal2.png: Миллионер
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: stacks of gold bars, diamonds, luxury watch, gold light. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a pyramid of gold bars with diamonds and a luxury watch on top. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ### royal3.png: Губернатор
 
 ```
-Professional 3D render of a premium loot case icon for a case opening website. A sturdy closed armored case, front three-quarter view, its design, materials and decorations fully themed around: grand office desk, golden seal, red velvet curtains, gold light. The themed objects are arranged around and behind the case. Glossy detailed materials, cinematic studio lighting, coloured rim light, soft glow, centered, whole object inside the frame with margins, solid pure green background (#00FF00), no floor, no text, no letters, no logos, no people. Aspect ratio 10:9.
+Professional 3D render of a case icon for a game case opening website. The case itself is this object: a golden official seal stamp on a grand carved desk, red velvet curtain behind. Do NOT draw a box, chest, crate or trunk. One compact composition, front three-quarter view, the main object large and clearly readable, few supporting details. Glossy detailed materials, cinematic studio lighting, coloured rim light. Square 1:1, centered with margins, flat solid chroma green background (#00FF00), no green objects, no floor, no text, no letters, no logos, no people.
 ```
 
 ## Предметы (папка assets/items)
