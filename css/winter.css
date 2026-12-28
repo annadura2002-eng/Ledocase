@@ -1,0 +1,10 @@
+#snow{position:fixed;inset:0;pointer-events:none;z-index:10}
+#icicles{position:absolute;left:0;right:0;top:100%;height:46px;pointer-events:none}
+#icicles svg,#drifts svg{width:100%;height:100%;display:block}
+#drifts{position:fixed;left:0;right:0;bottom:0;height:110px;pointer-events:none;z-index:4}
+.card::before{content:"";position:absolute;left:8px;right:8px;top:-9px;height:20px;
+ background:radial-gradient(circle at 10px 12px,#fff 9px,#cfe9ff 11px,transparent 12px) 0 0/22px 20px repeat-x;filter:drop-shadow(0 3px 3px #0006)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:8px;
+ background:radial-gradient(circle,#ffe28a 3px,transparent 4px) 0 0/48px 8px,radial-gradient(circle,#ff5a8a 3px,transparent 4px) 16px 0/48px 8px,radial-gradient(circle,#5ff0d0 3px,transparent 4px) 32px 0/48px 8px;
+ animation:blink 1.4s steps(2) infinite;z-index:2}
+@keyframes blink{50%{filter:hue-rotate(120deg) brightness(1.4)}}
