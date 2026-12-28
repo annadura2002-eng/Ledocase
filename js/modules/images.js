@@ -6,7 +6,7 @@
     ? `<svg viewBox="0 0 200 180"><image href="${App.images[box.id]}" width="200" height="180"/></svg>`
     : chest(box);
   App.art.skin = s => App.images[s.shape]
-    ? `<svg viewBox="0 0 160 115"><image href="${App.images[s.shape]}" width="160" height="115" style="filter:hue-rotate(${s.hue}deg)"/></svg>`
+    ? `<svg viewBox="0 0 160 115"><image href="${App.images[s.shape]}" width="160" height="115"/></svg>`
     : skin(s);
   App.loadImages = done => {
     const files = App.cases.map(c => [c.id, `assets/cases/${c.id}.png`])
