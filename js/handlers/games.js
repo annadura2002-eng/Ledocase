@@ -8,98 +8,131 @@
   const empty = title => `<h1>${title}</h1><p>В инвентаре пусто. Сначала откройте кейс.</p><br><button data-go="cases">Выбрать кейс</button>`;
   // убрать предмет без выплаты монет
   const take = x => { App.store.sell(x.uid); App.store.pay(x.price); };
-  const result = (title, items) => {
-    const m = $('#modal');
-    m.style.setProperty('--a', items.length ? rar(items[0]).color : '#666');
-    m.innerHTML = `<div class="rays"></div><div class="win"><h2>${title}</h2>
-      <div class="drops ${items.length === 1 ? 'one' : ''}">${items.map(s => `<div style="--a:${rar(s).color}">${App.art.skin(s)}<b>${s.name}</b>${App.money(s.price)}</div>`).join('')}</div>
-      <button>Закрыть</button></div>`;
-    m.hidden = false;
-    m.querySelector('button').onclick = () => m.hidden = true;
+  const modal = html => { const m = $('#modal'); m.innerHTML = `<div class="win sheet">${html}</div>`; m.hidden = false; return m; };
+  // ломающаяся дощечка с призом
+  const reveal = (view, title, prize, back) => {
+    view.innerHTML = `<div class="reveal"><h1>${title}</h1><div class="box">${prize ? `<div class="prize" style="--a:${rar(prize).color}">${App.art.skin(prize)}<b>${prize.name}</b>${App.money(prize.price)}</div>` : '<div class="prize">Пусто</div>'}<i class="plank l"></i><i class="plank r"></i></div><button>Продолжить</button></div>`;
+    view.querySelector('button').onclick = () => App.go(back);
+    scrollTo(0, 0);
   };
 
+  const BOTS = 'Саня Диман Артур Макс Лёха Кирилл Тимур Рустам Влад Никита Егор Марат Глеб Паша Ильдар Денис Костя Роман Арсен Жека'.split(' ');
+  const picked = {}, foes = new Set([0]);
+  let quickUp = false;
   App.views.battle = view => {
-    view.innerHTML = `<h1>Кейс-баттл</h1>
-      <div class="panel form">
-        <label>Кейс<select id="box">${App.cases.map(c => `<option value="${c.id}">${c.name}, ${c.price}</option>`).join('')}</select></label>
-        <label>Раунды<select id="rounds"><option>1</option><option selected>3</option><option>5</option></select></label>
-        <label>Соперники<select id="bots"><option value="1">1 бот</option><option value="3">3 бота</option></select></label>
-        <button id="start">Начать баттл</button><p id="note" role="status"></p>
-      </div><div id="arena"></div>`;
+    const list = () => App.cases.flatMap(c => Array(picked[c.id] || 0).fill(c));
+    view.innerHTML = `<h1>Кейс-баттл</h1><div class="panel form"><div id="chosen" class="chips"></div>
+      <button id="cases">Выбрать кейсы</button><button id="foes"></button><button id="start"></button><p id="note" role="status"></p></div><div id="arena"></div>`;
+    const update = () => {
+      const l = list();
+      $('#chosen').innerHTML = l.length ? l.map(c => `<i>${App.art.chest(c)}</i>`).join('') : 'Кейсы не выбраны';
+      $('#foes').textContent = `Соперники: ${[...foes].map(i => BOTS[i]).join(', ') || 'нет'}`;
+      $('#start').innerHTML = `Начать баттл ${App.money(sum(l))}`;
+      $('#start').disabled = !l.length || !foes.size;
+    };
+    const total = () => Object.values(picked).reduce((a, b) => a + b, 0);
+    $('#cases').onclick = () => {
+      const m = modal(`<h2>Кейсы <span id="n"></span></h2><div class="shop">${App.cases.map(c => `<div data-id="${c.id}">${App.art.chest(c)}<b>${c.name}</b>${App.money(c.price)}<p><button data-d="-1">−</button><span></span><button data-d="1">+</button></p></div>`).join('')}</div><button id="ok">Готово</button>`);
+      const draw = () => {
+        m.querySelector('#n').textContent = `${total()}/10`;
+        m.querySelectorAll('[data-id]').forEach(e => { const n = picked[e.dataset.id] || 0; e.querySelector('span').textContent = n; e.classList.toggle('on', n > 0); });
+      };
+      m.querySelectorAll('[data-id]').forEach(e => e.onclick = ev => {
+        const d = +(ev.target.closest('[data-d]')?.dataset.d || 1), id = e.dataset.id;
+        if (d > 0 && total() >= 10) return;
+        picked[id] = Math.max(0, (picked[id] || 0) + d); draw();
+      });
+      m.querySelector('#ok').onclick = () => { m.hidden = true; update(); };
+      draw();
+    };
+    $('#foes').onclick = () => {
+      const m = modal(`<h2>Соперники, до 4</h2><div class="shop bots">${BOTS.map((n, i) => `<button data-i="${i}" class="${foes.has(i) ? 'on' : ''}"><em style="--h:${i * 47}">${n[0]}</em>${n}</button>`).join('')}</div><button id="ok">Готово</button>`);
+      m.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
+        const i = +b.dataset.i;
+        if (foes.has(i)) foes.delete(i); else if (foes.size < 4) foes.add(i);
+        b.classList.toggle('on', foes.has(i));
+      });
+      m.querySelector('#ok').onclick = () => { m.hidden = true; update(); };
+    };
     $('#start').onclick = async () => {
-      const box = App.cases.find(c => c.id === $('#box').value);
-      const rounds = +$('#rounds').value;
-      const names = ['Вы', 'Бот Саня', 'Бот Диман', 'Бот Артур'].slice(0, 1 + +$('#bots').value);
-      if (!App.store.pay(box.price * rounds)) { $('#note').textContent = 'Не хватает монет. Пополните баланс вверху.'; return; }
-      // исход решается сразу, чтобы уход со страницы ничего не ломал
-      const drops = names.map(() => Array.from({ length: rounds }, () => App.roll(box)));
+      const boxes = list(), names = ['Вы', ...[...foes].map(i => BOTS[i])];
+      if (!App.store.pay(sum(boxes))) { $('#note').textContent = 'Не хватает BC. Пополните баланс вверху.'; return; }
+      const drops = names.map(() => boxes.map(App.roll));
       const totals = drops.map(sum), best = Math.max(...totals);
       const tied = totals.flatMap((t, i) => t === best ? [i] : []);
       const winner = tied[Math.floor(Math.random() * tied.length)];
-      if (winner === 0) drops.flat().forEach(x => App.store.give({ ...x }));
-      const arena = $('#arena'), btn = $('#start');
-      btn.disabled = true;
-      arena.innerHTML = `<p class="round"></p><div class="players">${names.map(n => `<div class="player"><div class="row"><b>${n}</b><span class="total">0</span></div><div class="reels multi"><div class="reel"></div></div><div class="got"></div></div>`).join('')}</div>`;
-      const players = [...arena.querySelectorAll('.player')];
+      if (!winner) drops.flat().forEach(x => App.store.give({ ...x }));
+      const arena = $('#arena');
+      view.querySelectorAll('.form button').forEach(b => b.disabled = true);
+      arena.innerHTML = `<div class="count"></div><div class="players">${names.map(n => `<div class="player"><div class="row"><b>${n}</b><span class="total"></span></div><div class="reels multi"><div class="reel"></div></div><div class="got"></div></div>`).join('')}</div>`;
+      const count = arena.querySelector('.count'), players = [...arena.querySelectorAll('.player')];
       arena.scrollIntoView({ behavior: 'smooth' });
-      for (let r = 0; r < rounds; r++) {
+      for (const t of ['3', '2', '1', 'Старт']) { count.innerHTML = `<b>${t}</b>`; await sleep(850); }
+      for (let r = 0; r < boxes.length; r++) {
         if (!arena.isConnected) return;
-        arena.querySelector('.round').textContent = `Раунд ${r + 1} из ${rounds}`;
-        await Promise.all(players.map((p, i) => new Promise(done => App.spin(p.querySelector('.reel'), box, drops[i][r], true, done))));
+        count.textContent = `${boxes[r].name}: ${r + 1} из ${boxes.length}`;
+        await Promise.all(players.map((p, i) => new Promise(done => App.spin(p.querySelector('.reel'), boxes[r], drops[i][r], 4000, done))));
+        const top = Math.max(...drops.map(d => d[r].price));
         players.forEach((p, i) => {
+          const x = drops[i][r];
+          if (x.price === top) p.querySelector('.hit')?.classList.add('green');
           p.querySelector('.total').innerHTML = App.money(sum(drops[i].slice(0, r + 1)));
-          p.querySelector('.got').insertAdjacentHTML('beforeend', `<i style="--a:${rar(drops[i][r]).color}">${App.art.skin(drops[i][r])}</i>`);
+          p.querySelector('.got').insertAdjacentHTML('beforeend', `<i style="--a:${rar(x).color}">${App.art.skin(x)}</i>`);
         });
-        await sleep(400);
+        await sleep(1500);
       }
       if (!arena.isConnected) return;
-      players.forEach((p, i) => p.classList.add(i === winner ? 'winner' : 'loser'));
-      btn.disabled = false;
-      await sleep(900);
-      if (arena.isConnected) result(winner === 0 ? 'Победа! Всё ваше' : `Победил ${names[winner]}`, winner === 0 ? drops.flat() : []);
+      players.forEach((p, i) => {
+        p.classList.add(i === winner ? 'winner' : 'loser');
+        p.querySelector('.reels').innerHTML = i === winner ? `<div class="end"><em class="crown">👑</em><b>Выигрыш</b>${App.money(sum(drops.flat()))}</div>` : '<div class="end"><b>Проигрыш</b></div>';
+      });
+      view.querySelectorAll('.form button').forEach(b => b.disabled = false);
     };
+    update();
   };
 
   App.views.upgrade = view => {
-    const inv = App.store.get().items;
-    if (!inv.length) return view.innerHTML = empty('Апгрейд');
-    let item, target, mult = 2, busy = false;
-    view.innerHTML = `<h1>Апгрейд</h1><div class="split">
-      <div class="panel center"><div class="wheel"><div class="needle"></div><div class="hub">0%</div></div>
-        <div class="opts">${[1.5, 2, 5, 10].map(m => `<button data-m="${m}">x${m}</button>`).join('')}</div>
-        <div id="goal"></div><button id="up" disabled>Улучшить</button></div>
-      <div class="panel"><h2>Что ставим</h2><div class="picks">${inv.map((s, i) => tile(s, `data-i="${i}"`)).join('')}</div></div></div>`;
+    const inv = [...App.store.get().items], chosen = new Set();
+    let mult = 2, busy = false, target, stake = 0, extra = 0;
+    view.innerHTML = `<h1>Апгрейд</h1><div class="split"><div class="panel center"><div class="wheel"><div class="needle"></div><div class="hub"></div></div>
+      <div class="opts">${[1.5, 2, 5, 10].map(m => `<button data-m="${m}">x${m}</button>`).join('')}</div>
+      <div id="goal"></div><label>Добавить с баланса, BC<input id="extra" type="number" inputmode="numeric" min="0" placeholder="0"></label>
+      <p id="info"></p><label class="fast"><input type="checkbox" id="quick" ${quickUp ? 'checked' : ''}>⚡ Быстрый апгрейд</label><button id="up">Улучшить</button></div>
+      <div class="panel"><h2>Скины, до 10</h2><div class="picks">${inv.map((s, i) => tile(s, `data-i="${i}"`)).join('') || '<p>Скинов нет, можно поставить баланс.</p>'}</div></div></div>`;
     const needle = view.querySelector('.needle'), wheel = view.querySelector('.wheel');
-    const chance = () => Math.min(75, 95 * item.price / target.price);
+    const chance = () => Math.min(75, 95 * stake / target.price);
     const update = () => {
-      view.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', +b.dataset.m === mult));
-      target = item && allSkins().find(s => s.price >= item.price * mult);
+      extra = Math.min(App.store.get().balance, Math.max(0, Math.floor(+$('#extra').value || 0)));
+      stake = sum([...chosen].map(i => inv[i])) + extra;
+      target = stake >= 10 ? allSkins().find(s => s.price >= stake * mult) : null;
       const c = target ? chance() : 0;
       wheel.style.setProperty('--p', c + '%');
       view.querySelector('.hub').textContent = c.toFixed(1) + '%';
-      view.querySelector('#goal').innerHTML = target ? tile(target) : item ? '<p>Для такого множителя нет предмета.</p>' : '<p>Выберите предмет.</p>';
-      view.querySelector('#up').disabled = !target;
+      view.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', +b.dataset.m === mult));
+      $('#goal').innerHTML = target ? tile(target) : `<p>${stake < 10 ? 'Ставка от 10 BC' : 'Нет такого дорогого скина, уменьшите ставку или множитель'}</p>`;
+      $('#info').innerHTML = `Ставка ${App.money(stake)}`;
+      $('#up').disabled = !target;
     };
-    view.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if (busy) return; mult = +b.dataset.m; update(); });
+    view.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if (!busy) { mult = +b.dataset.m; update(); } });
     view.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
-      if (busy) return;
-      item = inv.find(x => x === items[+b.dataset.i]);
-      view.querySelectorAll('[data-i]').forEach(x => x.classList.toggle('on', x === b));
-      update();
+      const i = +b.dataset.i;
+      if (busy || (!chosen.has(i) && chosen.size >= 10)) return;
+      chosen.has(i) ? chosen.delete(i) : chosen.add(i);
+      b.classList.toggle('on', chosen.has(i)); update();
     });
-    const items = [...inv];
-    view.querySelector('#up').onclick = async () => {
-      busy = true;
-      view.querySelector('#up').disabled = true;
-      const roll = Math.random(), win = roll * 100 < chance(), prize = { ...target };
-      take(item);
+    $('#extra').oninput = update;
+    $('#quick').onchange = e => quickUp = e.target.checked;
+    $('#up').onclick = async () => {
+      update();
+      if (!target || (extra && !App.store.pay(extra))) return;
+      busy = true; $('#up').disabled = $('#extra').disabled = true;
+      const roll = Math.random(), win = roll * 100 < chance(), prize = { ...target }, ms = quickUp ? 900 : 5000;
+      [...chosen].forEach(i => take(inv[i]));
       if (win) App.store.give(prize);
-      needle.style.transition = 'none'; needle.style.transform = 'rotate(0deg)'; needle.offsetWidth;
-      needle.style.transition = ''; needle.style.transform = `rotate(${1800 + roll * 360}deg)`;
-      await sleep(4300);
-      if (!wheel.isConnected) return;
-      result(win ? 'Апгрейд прошёл' : 'Не повезло', win ? [prize] : []);
-      App.go('upgrade');
+      needle.style.transition = `transform ${ms}ms cubic-bezier(.12,.7,.1,1)`;
+      needle.style.transform = `rotate(${(quickUp ? 720 : 2160) + roll * 360}deg)`;
+      await sleep(ms + 500);
+      if (wheel.isConnected) reveal(view, win ? 'Апгрейд прошёл' : 'Не повезло', win && prize, 'upgrade');
     };
     update();
   };
@@ -136,8 +169,7 @@
       forge.classList.add('run');
       await sleep(2400);
       if (!forge.isConnected) return;
-      result('Контракт выполнен', [prize]);
-      App.go('contract');
+      reveal(view, 'Контракт выполнен', prize, 'contract');
     };
     update();
   };
