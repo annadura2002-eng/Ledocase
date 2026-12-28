@@ -4,12 +4,13 @@ nav{background:linear-gradient(#1d0d12,#08080a);border-top-color:#e3132c}
 .stage .opts button.on{background:linear-gradient(135deg,#ff3b4f,#8c0717)}
 .legal{position:relative;z-index:2;text-align:center;font-size:12px;opacity:.7;padding:0 16px}
 
-/* Медведь в главном блоке: lighten убирает чёрный квадрат картинки */
-.banner{height:410px;border:1px solid #e3132c88;box-shadow:0 0 36px #e3132c55;
- background:url(../assets/bear.jpg) center 0/auto 300px no-repeat,radial-gradient(circle at 50% 35%,#8c0717,#1a0409 45%,#050505 75%);
- background-blend-mode:lighten}
+/* Большой медведь по центру экрана, под всем содержимым */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:url(../assets/bear.jpg) center/min(120vw,760px) no-repeat;mix-blend-mode:screen;opacity:.38;
+ -webkit-mask:radial-gradient(closest-side,#000 75%,transparent);mask:radial-gradient(circle at center,#000 35%,transparent 72%)}
+.banner{border:1px solid #e3132c66;background:linear-gradient(135deg,#8c071755,#05050533);box-shadow:0 0 30px #e3132c44}
 .banner>svg,.banner>img{display:none}
-.banner div{background:linear-gradient(transparent,#050505 45%)}
+.banner div{position:static;padding:22px 12px;background:none}
 
 .win.pay{text-align:left;padding:22px 18px;width:min(370px,94vw);border:1px solid #ff3b4f88;
  background:radial-gradient(120% 60% at 50% 0,#a10d22,transparent 70%),linear-gradient(170deg,#22090e,#050506)}
