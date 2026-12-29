@@ -25,7 +25,4 @@
       <div class="banner">${art}<div><h1>Black Case</h1><button data-go="cases">Выбрать кейс</button></div></div>` +
       App.categories.map(c => `<h2>${c.name}</h2><div class="grid">${App.cases.filter(b => b.cat === c.id).map(b => `<div class="card seen" tabindex="0" data-case="${b.id}" style="--a:${b.colors[0]}66">${App.art.chest(b)}<b>${b.name}</b>${App.money(b.price)}</div>`).join('')}</div>`).join('');
   };
-  App.loadImages(() => {
-    if (document.querySelector('nav .on')?.dataset.go === 'home') App.views.home(document.getElementById('view'));
-  });
 })();
