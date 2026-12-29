@@ -6,7 +6,7 @@ nav{background:linear-gradient(#1d0d12,#08080a);border-top-color:#e3132c}
 
 /* Большой медведь по центру экрана, под всем содержимым */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:url(../assets/bear.jpg) center/min(120vw,760px) no-repeat;mix-blend-mode:screen;opacity:.38;
+ background:url(../assets/bear.png) center/min(120vw,760px) no-repeat;opacity:.38;
  -webkit-mask:radial-gradient(closest-side,#000 75%,transparent);mask:radial-gradient(circle at center,#000 35%,transparent 72%)}
 .banner{border:1px solid #e3132c66;background:linear-gradient(135deg,#8c071755,#05050533);box-shadow:0 0 30px #e3132c44}
 .banner>svg,.banner>img{display:none}
