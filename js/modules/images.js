@@ -14,7 +14,9 @@
   const keep = []; // держим картинки в памяти, чтобы браузер не грузил их повторно
   // скачивает и декодирует все картинки до показа сайта
   App.loadImages = (progress, done) => {
-    const files = Object.entries(App.photos || {}).concat([['', 'assets/bear.jpg']]);
+    const files = Object.entries(Object.assign(Object.fromEntries(
+      // фото, которые робот ещё не обработал, берём из оригиналов
+      '22 23 24 25 26 29 30 31 32 33 38 42 52 53 54 55 59 60 227 228 229'.split(' ').map(n => { const id = 's' + n.padStart(3, '0'); return [id, `assets/items/${id}.png`]; })), App.photos)).concat([['', 'assets/bear.jpg']]);
     let left = files.length, finished = false;
     const finish = () => {
       if (finished) return;
