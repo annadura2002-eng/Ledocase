@@ -29,15 +29,14 @@
 
   const page = (view, id) => {
     const box = App.cases.find(b => b.id === id);
-    const skins = App.skinsOf(box);
+    const skins = [...App.skinsOf(box)].sort((a, b) => b.price - a.price);
     view.innerHTML = `<div class="stage"><h1>${box.name}</h1>${App.art.chest(box)}<div class="reels"></div>
       <div class="opts">${[1, 2, 3, 4, 5, 10].map(n => `<button data-n="${n}">x${n}</button>`).join('')}</div>
       <label class="fast"><input type="checkbox" id="fast" ${fast ? 'checked' : ''}> Быстрая прокрутка</label>
       <button id="open"></button><p id="note" role="status"></p></div>
       <h2>Что внутри</h2><div class="grid">${skins.map(s => {
         const r = App.rarities[s.rarity];
-        const chance = r.chance / skins.filter(x => x.rarity === s.rarity).length;
-        return `<div class="card rar" style="--a:${r.color}">${App.art.skin(s)}<b>${s.name}</b><small>${r.name}, шанс ${+chance.toFixed(1)}%</small>${App.money(s.price)}</div>`;
+        return `<div class="card rar" style="--a:${r.color}">${App.art.skin(s)}<b>${s.name}</b><small>${r.name}, шанс ${App.percent(s.chance)}</small>${App.money(s.price)}</div>`;
       }).join('')}</div>`;
     reveal(view);
     const $ = s => view.querySelector(s);
