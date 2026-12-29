@@ -14,7 +14,7 @@
   const keep = []; // держим картинки в памяти, чтобы браузер не грузил их повторно
   // скачивает и декодирует все картинки до показа сайта
   App.loadImages = (progress, done) => {
-    const files = Object.entries(App.photos || {}).concat([['', 'assets/coin.png']]);
+    const files = Object.entries(App.photos || {}).concat([['', 'assets/bear.jpg']]);
     let left = files.length, finished = false;
     const finish = () => {
       if (finished) return;
