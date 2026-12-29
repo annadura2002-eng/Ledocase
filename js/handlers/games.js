@@ -86,6 +86,7 @@
         await sleep(1500);
       }
       if (!arena.isConnected) return;
+      if (!winner) App.announce(drops.flat());
       players.forEach((p, i) => {
         p.classList.add(i === winner ? 'winner' : 'loser');
         p.querySelector('.reels').innerHTML = i === winner ? `<div class="end"><em class="crown">👑</em><b>Выигрыш</b>${App.money(sum(drops.flat()))}</div>` : '<div class="end"><b>Проигрыш</b></div>';
@@ -136,6 +137,7 @@
       needle.style.transition = `transform ${ms}ms cubic-bezier(.12,.7,.1,1)`;
       needle.style.transform = `rotate(${(quickUp ? 720 : 2160) + roll * 360}deg)`;
       await sleep(ms + 500);
+      if (win) App.announce([prize]);
       if (wheel.isConnected) reveal(view, win ? 'Апгрейд прошёл' : 'Не повезло', win && prize, 'upgrade');
     };
     update();
@@ -172,6 +174,7 @@
       App.store.give(prize);
       forge.classList.add('run');
       await sleep(2400);
+      App.announce([prize]);
       if (!forge.isConnected) return;
       reveal(view, 'Контракт выполнен', prize, 'contract');
     };
