@@ -6,8 +6,8 @@
 
   // лента: свои дропы плюс случайные скины для движения
   const real = [];
-  const give = App.store.give;
-  App.store.give = x => { give(x); real.push(x); };
+  // в ленту предмет попадает только после анимации, чтобы не раскрывать приз заранее
+  App.announce = list => real.push(...list);
   const random = () => App.roll(App.cases[Math.floor(Math.random() * App.cases.length)]);
   const drop = s => `<div style="--a:${App.rarities[s.rarity].color}">${App.art.skin(s)}${s.name}</div>`;
   setInterval(() => {
