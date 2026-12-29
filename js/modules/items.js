@@ -719,9 +719,6 @@ royal2: 'a039 a054 s108 s065 s120 s076 a120 s191 s066 s201 s106 s174 t097 s084 s
 royal3: 'a057 a142 s208 s134 s082 a109 a131 s027 s173 t093 a112 t099 s081 t103 t104 t106 s171 t142 s158 t154 t153 t179 s057 t190 s060 t199', // Губернатор
 };
 
-// Картинки: положите файл в assets/items и впишите имя сюда, например ['t001.png', 's001.jpg']
-App.photos = ['s017.jpg', 's018.jpg', 's019.jpg', 's020.jpg', 's021.jpg', 's022.jpg', 's023.jpg', 's024.jpg'];
-
 // ===== расчёт шансов (менять не нужно) =====
 const RTP = 0.85; // средний выигрыш: 85% от цены кейса
 App.items = Object.entries(table).flatMap(([kind, rows]) => rows.map(([id, name, price]) => [id, name, kind, price]));
