@@ -7,7 +7,7 @@
   const allSkins = () => all || (all = App.cases.flatMap(App.skinsOf).sort((a, b) => a.price - b.price));
   const tile = (s, attr = '') => `<button class="pick" ${attr} style="--a:${rar(s).color}">${App.art.skin(s)}<b>${s.name}</b>${App.money(s.price)}</button>`;
   const empty = title => `<h1>${title}</h1><p>В инвентаре пусто. Сначала откройте кейс.</p><br><button data-go="cases">Выбрать кейс</button>`;
-  // убрать предмет без выплаты монет
+  // убрать предмет без выплаты BC
   const take = x => { App.store.sell(x.uid); App.store.pay(x.price); };
   const modal = html => { const m = $('#modal'); m.innerHTML = `<div class="win sheet">${html}</div>`; m.hidden = false; return m; };
   // ломающаяся дощечка с призом
@@ -18,23 +18,20 @@
   };
 
   const BOTS = 'Саня Диман Артур Макс Лёха Кирилл Тимур Рустам Влад Никита Егор Марат Глеб Паша Ильдар Денис Костя Роман Арсен Жека'.split(' ');
-  // процент побед каждого бота (только для вида, на исход не влияет)
-  const RATES = [33.47, 33.12, 33.89, 33.05, 33.64, 33.28, 33.91, 33.53, 33.76, 33.19, 33.82, 33.36, 33.68, 33.09, 33.95, 33.41, 33.23, 33.57, 33.73, 33.31];
   // фото бота: assets/bots/bot0.png ... bot19.png, без фото видна первая буква
   const face = i => `<em style="--h:${i * 47}">${BOTS[i][0]}<img src="assets/bots/bot${i}.png" alt="" onerror="this.remove()"></em>`;
   const picked = {}, foes = new Set([0]);
   let quickUp = false;
-  const hero = (t, text, facts) => `<div class="hero"><h1>${t}</h1><p>${text}</p><ul>${facts.map(f => `<li>${f}</li>`).join('')}</ul></div>`;
   App.views.battle = view => {
     const list = () => App.cases.flatMap(c => Array(picked[c.id] || 0).fill(c));
-    view.innerHTML = `${hero('Кейс-баттл', 'Одинаковые кейсы, победитель забирает всё', ['До 4 соперников', 'До 10 раундов'])}<div id="lobby"></div><div class="panel form"><div id="chosen" class="chips"></div>
+    view.innerHTML = `<h1>Кейс-баттл</h1><div id="lobby"></div><div class="panel form"><div id="chosen" class="chips"></div>
       <button id="cases">Выбрать кейсы</button><button id="foes"></button><button id="start"></button><p id="note" role="status"></p></div><div id="arena"></div>`;
     const update = () => {
       const l = list();
       $('#chosen').innerHTML = l.length ? l.map(c => `<i>${App.art.chest(c)}${App.money(c.price)}</i>`).join('') : 'Кейсы не выбраны';
       $('#foes').textContent = `Соперники: ${[...foes].map(i => BOTS[i]).join(', ') || 'нет'}`;
       $('#start').innerHTML = `Начать баттл ${App.money(sum(l))}`;
-      $('#lobby').innerHTML = `<div class="seat">${'<em>Я</em>'}<b>Вы</b></div>` + [...foes].map(i => `<div class="seat">${face(i)}<b>${BOTS[i]}</b><small>${RATES[i].toFixed(2)}%</small></div>`).join('');
+      $('#lobby').innerHTML = `<div class="seat">${'<em>Я</em>'}<b>Вы</b></div>` + [...foes].map(i => `<div class="seat">${face(i)}<b>${BOTS[i]}</b></div>`).join('');
       $('#start').disabled = !l.length || !foes.size;
     };
     const total = () => Object.values(picked).reduce((a, b) => a + b, 0);
@@ -42,7 +39,7 @@
       const m = modal(`<h2>Кейсы <span id="n"></span></h2><div class="shop">${App.cases.map(c => `<div data-id="${c.id}">${App.art.chest(c)}<b>${c.name}</b>${App.money(c.price)}<p><button data-d="-1">−</button><span></span><button data-d="1">+</button></p></div>`).join('')}</div><button id="ok">Готово</button>`);
       const draw = () => {
         m.querySelector('#n').textContent = `${total()}/10`;
-        m.querySelectorAll('[data-id]').forEach(e => { const n = picked[e.dataset.id] || 0; e.querySelector('span').textContent = n; e.classList.toggle('on', n > 0); });
+        m.querySelectorAll('[data-id]').forEach(e => { const n = picked[e.dataset.id] || 0; e.querySelector('p span').textContent = n; e.classList.toggle('on', n > 0); });
       };
       m.querySelectorAll('[data-id]').forEach(e => e.onclick = ev => {
         const d = +(ev.target.closest('[data-d]')?.dataset.d || 1), id = e.dataset.id;
@@ -53,7 +50,7 @@
       draw();
     };
     $('#foes').onclick = () => {
-      const m = modal(`<h2>Соперники, до 4</h2><div class="shop bots">${BOTS.map((n, i) => `<button data-i="${i}" class="${foes.has(i) ? 'on' : ''}">${face(i)}${n}<small>Побед: ${RATES[i].toFixed(2)}%</small></button>`).join('')}</div><button id="ok">Готово</button>`);
+      const m = modal(`<h2>Соперники, до 4</h2><div class="shop bots">${BOTS.map((n, i) => `<button data-i="${i}" class="${foes.has(i) ? 'on' : ''}">${face(i)}${n}</button>`).join('')}</div><button id="ok">Готово</button>`);
       m.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
         const i = +b.dataset.i;
         if (foes.has(i)) foes.delete(i); else if (foes.size < 4) foes.add(i);
@@ -63,7 +60,7 @@
     };
     $('#start').onclick = async () => {
       const boxes = list(), ids = [...foes], names = ['Вы', ...ids.map(i => BOTS[i])];
-      if (!App.store.pay(sum(boxes))) { $('#note').textContent = 'Не хватает LC. Пополните баланс вверху.'; return; }
+      if (!App.store.pay(sum(boxes))) { $('#note').textContent = 'Не хватает BC. Пополните баланс вверху.'; return; }
       const drops = names.map(() => boxes.map(App.roll));
       const totals = drops.map(sum), best = Math.max(...totals);
       const tied = totals.flatMap((t, i) => t === best ? [i] : []);
@@ -71,14 +68,14 @@
       if (!winner) drops.flat().forEach(x => App.store.give({ ...x }));
       const arena = $('#arena');
       view.querySelectorAll('.form button').forEach(b => b.disabled = true);
-      arena.innerHTML = `<div class="count"></div><div class="players">${names.map((n, p) => `<div class="player"><div class="row"><b class="who">${p ? face(ids[p - 1]) : ''}${n}${p ? `<small>${RATES[ids[p - 1]].toFixed(2)}%</small>` : ''}</b><span class="total"></span></div><div class="reels multi"><div class="reel"></div></div><div class="got"></div></div>`).join('')}</div>`;
+      arena.innerHTML = `<div class="count"></div><div class="players">${names.map((n, p) => `<div class="player"><div class="row"><b class="who">${p ? face(ids[p - 1]) : ''}${n}</b><span class="total"></span></div><div class="reels multi"><div class="reel"></div></div><div class="got"></div></div>`).join('')}</div>`;
       const count = arena.querySelector('.count'), players = [...arena.querySelectorAll('.player')];
       arena.scrollIntoView({ behavior: 'smooth' });
       for (const t of ['3', '2', '1', 'Старт']) { count.innerHTML = `<b>${t}</b>`; await sleep(850); }
       for (let r = 0; r < boxes.length; r++) {
         if (!arena.isConnected) return;
         count.textContent = `${boxes[r].name}: ${r + 1} из ${boxes.length}`;
-        await Promise.all(players.map((p, i) => new Promise(done => App.spin(p.querySelector('.reel'), boxes[r], drops[i][r], 4000, done))));
+        await Promise.all(players.map((p, i) => new Promise(done => App.spin(p.querySelector('.reel'), boxes[r], drops[i][r], 6000, done))));
         const top = Math.max(...drops.map(d => d[r].price));
         players.forEach((p, i) => {
           const x = drops[i][r];
@@ -102,9 +99,9 @@
   App.views.upgrade = view => {
     const inv = [...App.store.get().items], chosen = new Set();
     let mult = 2, busy = false, target, stake = 0, extra = 0;
-    view.innerHTML = `${hero('Апгрейд', 'Поставьте скины или баланс и заберите предмет дороже', ['Шанс до 75%', 'До 10 скинов'])}<div class="split"><div class="panel center"><div class="wheel"><div class="needle"></div><div class="hub"></div></div>
+    view.innerHTML = `<h1>Апгрейд</h1><div class="split"><div class="panel center"><div class="wheel"><div class="needle"></div><div class="hub"></div></div>
       <div class="opts">${[1.5, 2, 5, 10].map(m => `<button data-m="${m}">x${m}</button>`).join('')}</div>
-      <div id="goal"></div><label>Добавить с баланса, LC<input id="extra" type="number" inputmode="numeric" min="0" placeholder="0"></label>
+      <div id="goal"></div><label>Добавить с баланса, BC<input id="extra" type="number" inputmode="numeric" min="0" placeholder="0"></label>
       <p id="info"></p><label class="fast"><input type="checkbox" id="quick" ${quickUp ? 'checked' : ''}>⚡ Быстрый апгрейд</label><button id="up">Улучшить</button></div>
       <div class="panel"><h2>Скины, до 10</h2><div class="picks">${inv.map((s, i) => tile(s, `data-i="${i}"`)).join('') || '<p>Скинов нет, можно поставить баланс.</p>'}</div></div></div>`;
     const needle = view.querySelector('.needle'), wheel = view.querySelector('.wheel');
@@ -117,7 +114,7 @@
       wheel.style.setProperty('--p', c + '%');
       view.querySelector('.hub').textContent = c.toFixed(1) + '%';
       view.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', +b.dataset.m === mult));
-      $('#goal').innerHTML = target ? tile(target) : `<p>${stake < 10 ? 'Ставка от 10 LC' : 'Нет такого дорогого скина, уменьшите ставку или множитель'}</p>`;
+      $('#goal').innerHTML = target ? tile(target) : `<p>${stake < 10 ? 'Ставка от 10 BC' : 'Нет такого дорогого скина, уменьшите ставку или множитель'}</p>`;
       $('#info').innerHTML = `Ставка ${App.money(stake)}`;
       $('#up').disabled = !target;
     };
@@ -156,7 +153,7 @@
     if (inv.length < 3) return view.innerHTML = empty('Контракт') + '<p>Нужно минимум 3 предмета.</p>';
     const chosen = new Set();
     let busy = false;
-    view.innerHTML = `${hero('Контракт', 'Обменяйте несколько предметов на один', ['От 3 до 10 предметов', 'Приз: 0.3–3 суммы вклада'])}
+    view.innerHTML = `<h1>Контракт</h1>
       <div class="split"><div class="panel center"><div class="forge"></div><p id="info"></p><button id="sign">Подписать контракт</button></div>
       <div class="panel"><div class="picks">${inv.map((s, i) => tile(s, `data-i="${i}"`)).join('')}</div></div></div>`;
     const forge = view.querySelector('.forge'), btn = view.querySelector('#sign');
