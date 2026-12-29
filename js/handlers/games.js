@@ -24,15 +24,17 @@
   const face = i => `<em style="--h:${i * 47}">${BOTS[i][0]}<img src="assets/bots/bot${i}.png" alt="" onerror="this.remove()"></em>`;
   const picked = {}, foes = new Set([0]);
   let quickUp = false;
+  const hero = (t, text, facts) => `<div class="hero"><h1>${t}</h1><p>${text}</p><ul>${facts.map(f => `<li>${f}</li>`).join('')}</ul></div>`;
   App.views.battle = view => {
     const list = () => App.cases.flatMap(c => Array(picked[c.id] || 0).fill(c));
-    view.innerHTML = `<h1>Кейс-баттл</h1><div class="panel form"><div id="chosen" class="chips"></div>
+    view.innerHTML = `${hero('Кейс-баттл', 'Одинаковые кейсы, победитель забирает всё', ['До 4 соперников', 'До 10 раундов'])}<div id="lobby"></div><div class="panel form"><div id="chosen" class="chips"></div>
       <button id="cases">Выбрать кейсы</button><button id="foes"></button><button id="start"></button><p id="note" role="status"></p></div><div id="arena"></div>`;
     const update = () => {
       const l = list();
       $('#chosen').innerHTML = l.length ? l.map(c => `<i>${App.art.chest(c)}${App.money(c.price)}</i>`).join('') : 'Кейсы не выбраны';
       $('#foes').textContent = `Соперники: ${[...foes].map(i => BOTS[i]).join(', ') || 'нет'}`;
       $('#start').innerHTML = `Начать баттл ${App.money(sum(l))}`;
+      $('#lobby').innerHTML = `<div class="seat">${'<em>Я</em>'}<b>Вы</b></div>` + [...foes].map(i => `<div class="seat">${face(i)}<b>${BOTS[i]}</b><small>${RATES[i].toFixed(2)}%</small></div>`).join('');
       $('#start').disabled = !l.length || !foes.size;
     };
     const total = () => Object.values(picked).reduce((a, b) => a + b, 0);
@@ -100,7 +102,7 @@
   App.views.upgrade = view => {
     const inv = [...App.store.get().items], chosen = new Set();
     let mult = 2, busy = false, target, stake = 0, extra = 0;
-    view.innerHTML = `<h1>Апгрейд</h1><div class="split"><div class="panel center"><div class="wheel"><div class="needle"></div><div class="hub"></div></div>
+    view.innerHTML = `${hero('Апгрейд', 'Поставьте скины или баланс и заберите предмет дороже', ['Шанс до 75%', 'До 10 скинов'])}<div class="split"><div class="panel center"><div class="wheel"><div class="needle"></div><div class="hub"></div></div>
       <div class="opts">${[1.5, 2, 5, 10].map(m => `<button data-m="${m}">x${m}</button>`).join('')}</div>
       <div id="goal"></div><label>Добавить с баланса, LC<input id="extra" type="number" inputmode="numeric" min="0" placeholder="0"></label>
       <p id="info"></p><label class="fast"><input type="checkbox" id="quick" ${quickUp ? 'checked' : ''}>⚡ Быстрый апгрейд</label><button id="up">Улучшить</button></div>
@@ -154,14 +156,14 @@
     if (inv.length < 3) return view.innerHTML = empty('Контракт') + '<p>Нужно минимум 3 предмета.</p>';
     const chosen = new Set();
     let busy = false;
-    view.innerHTML = `<h1>Контракт</h1><p>Обменяйте от 3 до 10 предметов на один. Он может стоить от 0.3 до 3 сумм вклада.</p>
+    view.innerHTML = `${hero('Контракт', 'Обменяйте несколько предметов на один', ['От 3 до 10 предметов', 'Приз: 0.3–3 суммы вклада'])}
       <div class="split"><div class="panel center"><div class="forge"></div><p id="info"></p><button id="sign">Подписать контракт</button></div>
       <div class="panel"><div class="picks">${inv.map((s, i) => tile(s, `data-i="${i}"`)).join('')}</div></div></div>`;
     const forge = view.querySelector('.forge'), btn = view.querySelector('#sign');
     const update = () => {
       const list = [...chosen].map(i => inv[i]);
       forge.innerHTML = list.map((s, i) => `<i style="--a:${rar(s).color};--d:${i * 360 / list.length}deg">${App.art.skin(s)}</i>`).join('');
-      view.querySelector('#info').innerHTML = `Выбрано ${list.length} из 10, на сумму ${App.money(sum(list))}`;
+      view.querySelector('#info').innerHTML = `Выбрано ${list.length} из 10, на сумму ${App.money(sum(list))}` + (list.length > 2 ? `<br><small>Приз примерно от ${App.money(Math.round(sum(list) * .3))} до ${App.money(sum(list) * 3)}</small>` : '');
       btn.disabled = list.length < 3;
     };
     view.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
