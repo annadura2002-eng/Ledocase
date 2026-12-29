@@ -1,2 +1,35 @@
-// Заполняется скриптом tools/photos.py
-App.photos = {};
+// Создаётся скриптом tools/photos.py, руками не менять
+App.photos = {
+ "city0": "assets/ready/cases/city0.webp?v=5c416094",
+ "city1": "assets/ready/cases/city1.webp?v=6124f62d",
+ "city2": "assets/ready/cases/city2.webp?v=fd823df4",
+ "city3": "assets/ready/cases/city3.webp?v=dc608bf8",
+ "fest0": "assets/ready/cases/fest0.webp?v=98a2d933",
+ "fest1": "assets/ready/cases/fest1.webp?v=5bf5b4b7",
+ "fest2": "assets/ready/cases/fest2.webp?v=ad7c5c31",
+ "fest3": "assets/ready/cases/fest3.webp?v=7408e804",
+ "frost0": "assets/ready/cases/frost0.webp?v=69566f22",
+ "frost1": "assets/ready/cases/frost1.webp?v=5e59322b",
+ "frost2": "assets/ready/cases/frost2.webp?v=36d5806e",
+ "frost3": "assets/ready/cases/frost3.webp?v=10cd8f3a",
+ "gang0": "assets/ready/cases/gang0.webp?v=6352cd07",
+ "gang1": "assets/ready/cases/gang1.webp?v=d224b220",
+ "gang2": "assets/ready/cases/gang2.webp?v=38fadffe",
+ "gang3": "assets/ready/cases/gang3.webp?v=87902ea1",
+ "gov0": "assets/ready/cases/gov0.webp?v=409051df",
+ "gov1": "assets/ready/cases/gov1.webp?v=a1564ac6",
+ "gov2": "assets/ready/cases/gov2.webp?v=ba54ead2",
+ "gov3": "assets/ready/cases/gov3.webp?v=9a311c1d",
+ "job0": "assets/ready/cases/job0.webp?v=37f3a2b8",
+ "job1": "assets/ready/cases/job1.webp?v=fe033665",
+ "job2": "assets/ready/cases/job2.webp?v=07bd7ad8",
+ "job3": "assets/ready/cases/job3.webp?v=8f0e13ec",
+ "north0": "assets/ready/cases/north0.webp?v=3eb9382d",
+ "north1": "assets/ready/cases/north1.webp?v=d193d15b",
+ "north2": "assets/ready/cases/north2.webp?v=84a08132",
+ "north3": "assets/ready/cases/north3.webp?v=42b63dc2",
+ "royal0": "assets/ready/cases/royal0.webp?v=ae3c2fd8",
+ "royal1": "assets/ready/cases/royal1.webp?v=70c34cf1",
+ "royal2": "assets/ready/cases/royal2.webp?v=14b31918",
+ "royal3": "assets/ready/cases/royal3.webp?v=299d6abb"
+};
