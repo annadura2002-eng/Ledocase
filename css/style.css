@@ -61,3 +61,7 @@ main{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:30px 16p
 @keyframes pop{from{transform:scale(.2);opacity:0}}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+#loader{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0b0d14;color:#fff}
+#loader span{width:min(260px,70vw);height:8px;border-radius:8px;background:#ffffff22;overflow:hidden}
+#loader i{display:block;width:0;height:100%;background:#ff3b4f}
