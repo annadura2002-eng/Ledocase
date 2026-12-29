@@ -1,0 +1,37 @@
+name: Обработка фото
+on:
+  push:
+    branches: [main]
+    paths: ['assets/cases/**', 'assets/items/**', 'tools/**', '.github/workflows/photos.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: photos
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.u2net
+          key: rembg-isnet
+      - run: pip install "rembg[cpu]" pillow pillow-heif opencv-python-headless numpy
+      - run: python tools/photos.py
+      - name: Сохранить готовые фото
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A assets/ready js/modules/photos.js
+          git diff --cached --quiet && exit 0
+          git commit -m "Обработаны фото"
+          git pull --rebase
+          git push
+          # коммит от робота сам не обновляет GitHub Pages, просим обновить
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
