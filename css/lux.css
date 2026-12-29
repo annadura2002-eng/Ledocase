@@ -1,0 +1,47 @@
+:root{--ink:#0b0d14;--steel:#171b28;--line:#ffffff17;--red:#ef2b45;--gold:#ffc44d}
+html,body{background:var(--ink)}
+body::after{background:radial-gradient(60% 40% at 50% 0,#ef2b4533,transparent),var(--ink)}
+header{background:#0b0d14f2;border-bottom:1px solid var(--line)}
+nav{background:#111420;border-top:1px solid var(--line)}
+nav button.on{color:var(--gold);box-shadow:inset 0 3px var(--red)}
+h1{letter-spacing:-.02em}
+main button:not(.pick):not(.card){border-radius:12px;border:0;font-weight:800;background:linear-gradient(#ff4458,#c5102c);color:#fff;box-shadow:0 4px 0 #6d0718}
+main button:active{transform:translateY(2px)}
+main button:disabled{filter:grayscale(.8);opacity:.5}
+footer button{background:none!important;box-shadow:none!important}
+.panel{background:linear-gradient(#1b2030,#121520);border:1px solid var(--line);border-radius:20px;padding:16px}
+main .grid>.card{border-radius:18px;border:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:220px}
+.coin{display:inline-flex;align-items:center;gap:5px;color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums}
+.coin svg{width:18px!important;height:18px!important;flex:none}
+/* инвентарь и выбор скинов */
+button.pick,.inv .card,#view .item-card{background:radial-gradient(90% 65% at 50% 25%,color-mix(in srgb,var(--a) 55%,transparent),transparent),var(--steel)!important}
+button.pick{border-radius:14px;border:1px solid var(--line);border-bottom:4px solid var(--a);padding:10px 6px}
+button.pick.on{outline:2px solid var(--gold);outline-offset:-2px}
+.pick svg{height:64px}
+/* апгрейд */
+.wheel{width:250px;height:250px;background:conic-gradient(var(--red) var(--p,0%),#282e42 0);box-shadow:0 0 0 8px #10131d,0 0 0 9px var(--line),0 0 50px #ef2b4540}
+.wheel .hub{text-align:center;padding:14px;background:radial-gradient(#1d2234,#0d0f18)}
+.wheel.won .hub,.wheel.lost .hub{font:800 24px/1.25 Rubik,sans-serif}
+.wheel.won{box-shadow:0 0 0 8px #10131d,0 0 60px #2ee68a99}.wheel.won .hub{color:#45f09a}
+.wheel.lost .hub{color:#ff6577}
+.opts{gap:8px;margin:20px 0 8px}
+.opts button:not(.on){background:#282e42!important;box-shadow:none!important}
+/* баттлы */
+.player{background:linear-gradient(#1b2030,#10131d);border:1px solid var(--line);border-radius:18px;padding:12px}
+.player.winner{border-color:var(--gold);box-shadow:0 0 30px #ffc44d55}
+.player.loser{opacity:.55}
+.chips:not(:empty){justify-content:center;background:#0d0f18;border:1px dashed #ffffff30;border-radius:14px;padding:12px}
+.got i{background:var(--steel);border-bottom:3px solid var(--a);border-radius:8px}
+/* контракт */
+.forge{height:280px;border-radius:50%;max-width:280px;width:100%;margin:auto;background:radial-gradient(circle,#ffc44d33 0 18%,transparent 19% 44%,#ffc44d40 45% 46%,transparent 47%)}
+.forge:empty::before{content:"Выберите предметы";position:absolute;inset:0;display:grid;place-content:center;opacity:.6}
+/* документы */
+.legal-doc{max-width:680px;margin:auto;line-height:1.65}
+.legal-doc section{margin:12px 0}
+.legal-doc h2{font-size:17px;color:var(--gold);margin:0 0 6px}
+.legal-doc details{background:var(--steel);border-radius:12px;margin:8px 0;padding:12px}
+.legal-doc summary{cursor:pointer;font-weight:800}
+.legal-doc table{width:100%;border-collapse:collapse;font-size:13px}
+.legal-doc td{padding:7px 4px;border-top:1px solid var(--line)}
+.legal-doc td:first-child{border-left:3px solid var(--a);padding-left:8px}
+.legal-doc td:last-child{text-align:right;font-weight:800;white-space:nowrap}
