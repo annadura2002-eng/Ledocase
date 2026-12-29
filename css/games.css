@@ -1,5 +1,4 @@
 /* убираем сосульки, сугробы, гирлянду и снег */
-#icicles,#drifts,#garland,#snow{display:none}
 header{padding-top:12px}
 body{padding-bottom:110px}
 
