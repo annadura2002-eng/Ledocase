@@ -50,7 +50,7 @@
     $('#fast').onchange = e => fast = e.target.checked;
     update();
     btn.onclick = () => {
-      if (!App.store.pay(box.price * count)) { $('#note').textContent = 'Не хватает монет. Нажмите «+1000» вверху.'; return; }
+      if (!App.store.pay(box.price * count)) { $('#note').textContent = 'Не хватает монет. Нажмите «Пополнить» вверху.'; return; }
       controls.forEach(c => c.disabled = true);
       $('#note').textContent = '';
       reels.innerHTML = '';
@@ -66,6 +66,7 @@
           let left = items.length;
           items.forEach((item, i) => App.spin(reels.children[i], box, item, fast, () => {
             if (--left) return;
+            App.announce(items);
             controls.forEach(c => c.disabled = false);
             if (stage.isConnected) showWin(items);
           }));
