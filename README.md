@@ -15,4 +15,9 @@
 - css: основной стиль и зимний декор
 
 Кейсы и их цены меняются в js/modules/data.js. Предметы, цены и шансы меняются в js/modules/items.js.
-Картинки предметов: положите файл в assets/items (имя равно ID из таблицы) и впишите его в App.photos в конце items.js.
+## Фото
+Загрузите фото в assets/items (имя равно ID предмета, например t001.jpg) или в assets/cases (например frost0.png).
+GitHub сам запустит обработку (вкладка Actions): вырежет фон, уберёт рябь, обрежет и сожмёт.
+Готовые файлы появятся в assets/ready, список предметов без фото в assets/ready/missing.txt.
+
+Вручную: `python tools/photos.py` (нужны numpy, pillow, opencv; для любого фона ещё `rembg[cpu]`).
