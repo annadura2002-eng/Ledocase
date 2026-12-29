@@ -25,21 +25,41 @@
       const dark = corners.filter(i => d[i + 3] > 200 && Math.max(d[i], d[i + 1], d[i + 2]) < 60);
       if (dark.length < 3) return done();
       const bg = [0, 1, 2].map(n => dark.reduce((t, i) => t + d[i + n], 0) / dark.length);
-      const seen = new Uint8Array(w * h), stack = [];
-      const push = p => { if (!seen[p]) { seen[p] = 1; stack.push(p); } };
+      // похож ли пиксель на фон (чем меньше число, тем осторожнее обрезка)
+      const TOL = 12;
+      const like = new Uint8Array(w * h);
+      for (let p = 0; p < w * h; p++) {
+        const i = p * 4;
+        like[p] = Math.max(Math.abs(d[i] - bg[0]), Math.abs(d[i + 1] - bg[1]), Math.abs(d[i + 2] - bg[2])) <= TOL ? 1 : 0;
+      }
+      // широкий фон: весь квадрат 7x7 вокруг пикселя похож на фон.
+      // Так заливка не протекает внутрь предмета через узкие тёмные щели
+      const R = 3;
+      const wide = p => {
+        const x = p % w, y = (p - x) / w;
+        for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+          const nx = x + dx, ny = y + dy;
+          if (nx >= 0 && nx < w && ny >= 0 && ny < h && !like[ny * w + nx]) return false;
+        }
+        return true;
+      };
+      const near = p => {
+        const x = p % w;
+        return [x > 0 ? p - 1 : -1, x < w - 1 ? p + 1 : -1, p - w, p + w].filter(n => n >= 0 && n < w * h);
+      };
+      const seen = new Uint8Array(w * h), stack = [], cut = [];
+      const push = p => { if (!seen[p] && wide(p)) { seen[p] = 1; stack.push(p); cut.push(p); } };
       for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
       for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
-      // идём от краёв внутрь, пока цвет похож на фон
-      while (stack.length) {
-        const p = stack.pop(), i = p * 4;
-        if (Math.max(Math.abs(d[i] - bg[0]), Math.abs(d[i + 1] - bg[1]), Math.abs(d[i + 2] - bg[2])) > 22) continue;
-        d[i + 3] = 0;
-        const x = p % w;
-        if (x > 0) push(p - 1);
-        if (x < w - 1) push(p + 1);
-        if (p >= w) push(p - w);
-        if (p < w * (h - 1)) push(p + w);
+      while (stack.length) near(stack.pop()).forEach(push);
+      // возвращаемся к контуру предмета на те же несколько пикселей
+      let edge = cut.slice();
+      for (let k = 0; k < R; k++) {
+        const next = [];
+        edge.forEach(p => near(p).forEach(n => { if (!seen[n] && like[n]) { seen[n] = 1; next.push(n); cut.push(n); } }));
+        edge = next;
       }
+      cut.forEach(p => d[p * 4 + 3] = 0);
       ctx.putImageData(data, 0, 0);
       c.toBlob(blob => done(blob && URL.createObjectURL(blob)));
     } catch { done(); }
