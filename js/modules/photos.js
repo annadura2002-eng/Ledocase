@@ -31,5 +31,7 @@ App.photos = {
  "royal0": "assets/ready/cases/royal0.webp?v=ae3c2fd8",
  "royal1": "assets/ready/cases/royal1.webp?v=70c34cf1",
  "royal2": "assets/ready/cases/royal2.webp?v=14b31918",
- "royal3": "assets/ready/cases/royal3.webp?v=299d6abb"
+ "royal3": "assets/ready/cases/royal3.webp?v=299d6abb",
+ "s017": "assets/ready/items/s017.webp?v=dc78181d",
+ "s018": "assets/ready/items/s018.webp?v=c295176d"
 };
