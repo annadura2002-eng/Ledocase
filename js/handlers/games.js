@@ -81,7 +81,7 @@
           const x = drops[i][r];
           if (x.price === top) p.querySelector('.hit')?.classList.add('green');
           p.querySelector('.total').innerHTML = App.money(sum(drops[i].slice(0, r + 1)));
-          p.querySelector('.got').insertAdjacentHTML('beforeend', `<i style="--a:${rar(x).color}">${App.art.skin(x)}</i>`);
+          p.querySelector('.got').insertAdjacentHTML('beforeend', `<i data-t="${[...chosen][i]}" style="--a:${rar(x).color}">${App.art.skin(x)}</i>`);
         });
         await sleep(1500);
       }
@@ -101,14 +101,16 @@
     let mult = 2, busy = false, target, stake = 0, extra = 0;
     view.innerHTML = `<h1>Апгрейд</h1><div class="split"><div class="panel center"><div class="wheel"><div class="needle"></div><div class="hub"></div></div>
       <div class="opts">${[1.5, 2, 5, 10].map(m => `<button data-m="${m}">x${m}</button>`).join('')}</div>
-      <div id="goal"></div><label>Добавить с баланса, BC<input id="extra" type="number" inputmode="numeric" min="0" placeholder="0"></label>
+      <div id="tray" class="tray"></div><div id="goal"></div><label>Добавить с баланса, BC<input id="extra" type="number" inputmode="numeric" min="0" placeholder="0"></label>
       <p id="info"></p><label class="fast"><input type="checkbox" id="quick" ${quickUp ? 'checked' : ''}>⚡ Быстрый апгрейд</label><button id="up">Улучшить</button></div>
-      <div class="panel"><h2>Скины, до 10</h2><div class="picks">${inv.map((s, i) => tile(s, `data-i="${i}"`)).join('') || '<p>Скинов нет, можно поставить баланс.</p>'}</div></div></div>`;
+      <div class="panel"><h2>Скины, до 5</h2><div class="picks">${inv.map((s, i) => tile(s, `data-i="${i}"`)).join('') || '<p>Скинов нет, можно поставить баланс.</p>'}</div></div></div>`;
     const needle = view.querySelector('.needle'), wheel = view.querySelector('.wheel');
     const chance = () => Math.min(75, 95 * stake / target.price);
     const update = () => {
       extra = Math.min(App.store.get().balance, Math.max(0, Math.floor(+$('#extra').value || 0)));
       stake = sum([...chosen].map(i => inv[i])) + extra;
+      $('#tray').innerHTML = [...chosen].map(i => tile(inv[i], `data-t="${i}"`)).join('') || '<p>Выберите до 5 скинов из списка</p>';
+      view.querySelectorAll('[data-i]').forEach(b => b.hidden = chosen.has(+b.dataset.i));
       target = stake >= 10 ? allSkins().find(s => s.price >= stake * mult) : null;
       const c = target ? chance() : 0;
       wheel.style.setProperty('--p', c + '%');
@@ -121,10 +123,14 @@
     view.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if (!busy) { mult = +b.dataset.m; update(); } });
     view.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
       const i = +b.dataset.i;
-      if (busy || (!chosen.has(i) && chosen.size >= 10)) return;
-      chosen.has(i) ? chosen.delete(i) : chosen.add(i);
-      b.classList.toggle('on', chosen.has(i)); update();
+      if (busy || chosen.size >= 5) return;
+      chosen.add(i); update();
     });
+    $('#tray').onclick = e => {
+      const t = e.target.closest('[data-t]');
+      if (busy || !t) return;
+      chosen.delete(+t.dataset.t); update();
+    };
     $('#extra').oninput = update;
     $('#quick').onchange = e => quickUp = e.target.checked;
     $('#up').onclick = async () => {
@@ -162,14 +168,19 @@
       forge.innerHTML = list.map((s, i) => `<i style="--a:${rar(s).color};--d:${i * 360 / list.length}deg">${App.art.skin(s)}</i>`).join('');
       view.querySelector('#info').innerHTML = `Выбрано ${list.length} из 10, на сумму ${App.money(sum(list))}` + (list.length > 2 ? `<br><small>Приз примерно от ${App.money(Math.round(sum(list) * .3))} до ${App.money(sum(list) * 3)}</small>` : '');
       btn.disabled = list.length < 3;
+      view.querySelectorAll('[data-i]').forEach(b => b.hidden = chosen.has(+b.dataset.i));
     };
     view.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
       const i = +b.dataset.i;
       if (busy || (!chosen.has(i) && chosen.size >= 10)) return;
-      chosen.has(i) ? chosen.delete(i) : chosen.add(i);
-      b.classList.toggle('on', chosen.has(i));
+      chosen.add(i);
       update();
     });
+    forge.onclick = e => {
+      const t = e.target.closest('[data-t]');
+      if (busy || !t) return;
+      chosen.delete(+t.dataset.t); update();
+    };
     btn.onclick = async () => {
       busy = btn.disabled = true;
       const list = [...chosen].map(i => inv[i]);
