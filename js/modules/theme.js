@@ -16,5 +16,5 @@
     const id = 'br' + (++uid);
     return `<svg viewBox="0 0 160 115"><defs><linearGradient id="${id}" x2="1" y2="1"><stop stop-color="hsl(${s.hue} 80% 68%)"/><stop offset="1" stop-color="hsl(${s.hue + 40} 75% 26%)"/></linearGradient></defs>${(shapes[s.shape] || shapes.car)(`url(#${id})`)}</svg>`;
   };
-  App.art.logo = w => `<svg viewBox="0 0 220 64" width="${w}" role="img" aria-label="Black Case"><text x="0" y="24" fill="#fff" font-family="'Rubik Mono One',sans-serif" font-size="22" textLength="216" lengthAdjust="spacingAndGlyphs">BLACK</text><text x="0" y="48" fill="#ff3b4f" font-family="'Rubik Mono One',sans-serif" font-size="22" textLength="216" lengthAdjust="spacingAndGlyphs">CASE</text><text x="0" y="62" fill="#ffd56b" font-family="Rubik,sans-serif" font-weight="800" font-size="12">по Black Russia</text></svg>`;
+  App.art.logo = w => `<svg viewBox="0 0 220 64" width="${w}" role="img" aria-label="Ledocase"><text x="0" y="24" fill="#fff" font-family="'Rubik Mono One',sans-serif" font-size="22" textLength="216" lengthAdjust="spacingAndGlyphs">LEDO</text><text x="0" y="48" fill="#ff3b4f" font-family="'Rubik Mono One',sans-serif" font-size="22" textLength="216" lengthAdjust="spacingAndGlyphs">CASE</text><text x="0" y="62" fill="#ffd56b" font-family="Rubik,sans-serif" font-weight="800" font-size="12">по Black Russia</text></svg>`;
 })();
