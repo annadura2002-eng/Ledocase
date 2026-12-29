@@ -21,7 +21,7 @@
     m.style.setProperty('--a', App.rarities[best.rarity].color);
     m.innerHTML = `<div class="rays"></div>${sparks}<div class="win">
       <div class="drops ${items.length === 1 ? 'one' : ''}">${items.map(s => `<div style="--a:${App.rarities[s.rarity].color}">${App.art.skin(s)}<b>${s.name}</b><small>${App.rarities[s.rarity].name}</small></div>`).join('')}</div>
-      <button id="sell">Продать ${items.length > 1 ? 'все ' : ''}за ${total}</button><button id="keep">В инвентарь</button></div>`;
+      <button id="sell">Продать ${items.length > 1 ? 'все ' : ''}за ${total} BC</button><button id="keep">В инвентарь</button></div>`;
     m.hidden = false;
     m.querySelector('#keep').onclick = () => m.hidden = true;
     m.querySelector('#sell').onclick = () => { items.forEach(x => App.store.sell(x.uid)); m.hidden = true; };
@@ -43,14 +43,14 @@
     const stage = $('.stage'), btn = $('#open'), reels = $('.reels');
     const controls = view.querySelectorAll('[data-n], #fast, #open');
     const update = () => {
-      btn.textContent = `Открыть ${count} за ${(box.price * count).toLocaleString('ru')}`;
+      btn.textContent = `Открыть ${count} за ${(box.price * count).toLocaleString('ru')} BC`;
       view.querySelectorAll('[data-n]').forEach(b => b.classList.toggle('on', +b.dataset.n === count));
     };
     view.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { count = +b.dataset.n; update(); });
     $('#fast').onchange = e => fast = e.target.checked;
     update();
     btn.onclick = () => {
-      if (!App.store.pay(box.price * count)) { $('#note').textContent = 'Не хватает монет. Нажмите «Пополнить» вверху.'; return; }
+      if (!App.store.pay(box.price * count)) { $('#note').textContent = 'Не хватает BC. Нажмите «Пополнить» вверху.'; return; }
       controls.forEach(c => c.disabled = true);
       $('#note').textContent = '';
       reels.innerHTML = '';
