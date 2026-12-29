@@ -26,7 +26,7 @@
       m.querySelector('#card').hidden = way === 'СБП';
       const ok = sum >= 10 && sum <= 1000000;
       m.querySelector('#paygo').disabled = !ok;
-      m.querySelector('#paygo').textContent = ok ? `Оплатить (демо), получить ${sum.toLocaleString('ru')} BC` : 'От 10 до 1 000 000 BC';
+      m.querySelector('#paygo').textContent = ok ? `Оплатить (демо), получить ${sum.toLocaleString('ru')} LC` : 'От 10 до 1 000 000 LC';
     };
     amount.oninput = () => { sum = Math.floor(+amount.value || 0); update(); };
     m.querySelectorAll('[data-sum]').forEach(b => b.onclick = () => { sum = +b.dataset.sum; amount.value = sum; update(); });
