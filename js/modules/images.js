@@ -1,23 +1,7 @@
 // Картинки из папки assets заменяют нарисованные
 (() => {
   App.images = {};
-  const models = {
-    'Приора': 'priora', 'Девятка': 'devyatka', 'Камри': 'camry', 'Гелендваген': 'gelik',
-    'Мотоцикл': 'motocikl', 'Эндуро': 'enduro', 'Спортбайк': 'sportbike',
-    'Спортивный костюм': 'sportkostum', 'Пуховик': 'puhovik', 'Деловой костюм': 'delovoy',
-    'Номер А777АА': 'nomer777', 'Номер О001ОО': 'nomer001', 'Номер К555КК': 'nomer555',
-    'Часы': 'chasy', 'Золотые часы': 'gold_chasy',
-    'Квартира': 'kvartira', 'Коттедж': 'kottedzh', 'Особняк': 'osobnyak'
-  };
-  const patterns = {
-    'Чёрный мат': 'mat', 'Хром': 'hrom', 'Красный металлик': 'red', 'Камуфляж': 'camo',
-    'Неон': 'neon', 'Золото': 'gold', 'Карбон': 'carbon', 'Зимний': 'winter'
-  };
-  // «Приора «Хром»» → priora_hrom
-  App.skinKey = s => {
-    const [, model, pattern] = s.name.match(/^(.+) «(.+)»$/) || [];
-    return `${models[model]}_${patterns[pattern]}`;
-  };
+  App.skinKey = s => s.id;
 
   const chest = App.art.chest, skin = App.art.skin;
   const picture = (w, h, src) => `<svg viewBox="0 0 ${w} ${h}"><image href="${src}" width="${w}" height="${h}"/></svg>`;
@@ -66,9 +50,8 @@
   });
 
   App.loadImages = done => {
-    const items = [...new Set(App.cases.flatMap(App.skinsOf).map(App.skinKey))];
     const files = App.cases.map(c => [c.id, `assets/cases/${c.id}`, 800, 720])
-      .concat(items.map(k => [k, `assets/items/${k}`, 800, 575]), [['banner', 'assets/banner']]);
+      .concat([['banner', 'assets/banner']]);
     let timer;
     // подходит любой формат: сначала ищется png, потом jpg, jpeg, webp
     const load = ([id, path, W, H], exts = ['png', 'jpg', 'jpeg', 'webp']) => {
@@ -83,5 +66,9 @@
       img.src = `${path}.${exts[0]}`;
     };
     files.forEach(f => load(f));
+    App.photos.forEach(name => {
+      const [id, ext] = name.split('.');
+      load([id, `assets/items/${id}`, 800, 575], [ext]);
+    });
   };
 })();
