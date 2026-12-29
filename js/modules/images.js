@@ -65,6 +65,9 @@
     } catch { done(); }
   };
 
+  // эти фото не обрезаем: фон сливается с фигурой, и обрезка задевает персонажа
+  const NO_CUT = 's022 s023 s024 s025 s026 s032 s033 s052 s054 s055'.split(' ');
+
   const keep = []; // держим картинки в памяти, чтобы браузер не грузил их повторно
   // скачивает и декодирует все картинки до показа сайта
   App.loadImages = (progress, done) => {
@@ -88,7 +91,7 @@
         if (!left) finish();
       };
       img.onload = () => (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => {
-        if (!/^s\d{3}$/.test(id)) return next(true);
+        if (!/^s\d{3}$/.test(id) || NO_CUT.includes(id)) return next(true);
         cutDark(img, url => { if (url) src = url; next(true); });
       });
       img.onerror = () => next(false);
