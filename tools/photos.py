@@ -136,14 +136,14 @@ def main():
             if src.suffix.lower() in TYPES:
                 sources[src.stem.lower()] = src
         for name, src in sources.items():
-            out = out_dir / f'{name}.webp'
+            out = out_dir / f'{name}.png'
             key = f'{kind}/{name}'
             digest = hashlib.sha1(VERSION.encode() + src.read_bytes()).hexdigest()
             if cache.get(key) != digest or not out.exists():
                 print(f'{src.relative_to(ROOT)}')
                 try:
                     result, done = process(src, kind)
-                    Image.fromarray(result).save(out, 'WEBP', quality=86, method=6)
+                    Image.fromarray(result).quantize(256, method=Image.Quantize.FASTOCTREE).save(out, 'PNG', optimize=True)
                 except Exception as e:  # одно битое фото не должно останавливать остальные
                     print(f'  ! {src.name}: {e}')
                     errors += 1
@@ -152,9 +152,9 @@ def main():
                 done = True
             if done:
                 fresh[key] = digest
-            photos[name] = f'assets/ready/{kind}/{name}.webp?v={digest[:8]}'
-        for old in out_dir.glob('*.webp'):
-            if old.stem not in sources:
+            photos[name] = f'assets/ready/{kind}/{name}.png?v={digest[:8]}'
+        for old in [*out_dir.glob('*.png'), *out_dir.glob('*.webp')]:
+            if old.stem not in sources or old.suffix == '.webp':
                 old.unlink()
 
     cache_file.write_text(json.dumps(fresh, indent=1, sort_keys=True) + '\n')
@@ -166,7 +166,7 @@ def main():
     items = re.findall(r'\["([a-z]\d{3})",\s*"((?:[^"\\]|\\.)*)"', table)
     missing = [f'{i}\t{n}' for i, n in items if i not in photos]
     (READY / 'missing.txt').write_text(f'Без фото: {len(missing)} из {len(items)}\n' + '\n'.join(missing) + '\n', encoding='utf-8')
-    unknown = [n for n in photos if re.fullmatch(r'[a-z]\d{3}', n) is None and (READY / 'items' / f'{n}.webp').exists()]
+    unknown = [n for n in photos if re.fullmatch(r'[a-z]\d{3}', n) is None and (READY / 'items' / f'{n}.png').exists()]
     if unknown:
         print('Имя файла не похоже на ID предмета:', ', '.join(unknown))
     print(f'Готово: {len(photos)} фото, без фото {len(missing)} предметов, ошибок {errors}')
